@@ -121,7 +121,7 @@ Then tick the two "Google review URL" / "Google Business Profile URL" boxes in
 **Getting the reviews.** The customers are already willing; the ask just has to
 be easy.
 
-1. Pull the past-customer list out of Jobber. Jobber holds the client records
+1. Pull the past-customer list (phone contacts, texts, invoices). That holds the client records
    and job history — that is the list.
 2. Text or call each one individually. Text works better for this trade: short,
    personal, names the job. Send the **write-a-review short link** directly, not
@@ -135,7 +135,7 @@ be easy.
 5. Reply to every review, good or bad, in a few sentences. Replies are public
    and they are the only part of a review you control.
 6. Going forward, make the ask part of the job: after the final walkthrough,
-   while the customer is standing in the empty property. Jobber can send it as
+   while the customer is standing in the empty property. A text from Dante's phone works as
    a follow-up on job completion — set that up once and it runs itself.
 
 **A note on the site.** There is deliberately no review or aggregate-rating
@@ -247,7 +247,7 @@ After launch:
 3. **Do not remove the redirects and do not downgrade them to 302.** They carry
    whatever ranking signal those URLs earned. They are permanent.
 4. **Fix external links you control.** Any of the old URLs in the Instagram
-   bio, in Jobber email templates, on a printed brochure or a business card,
+   bio, in email signatures, on a printed brochure or a business card,
    or in a directory listing — update them to the live URL. A redirect works,
    but a direct link is better and there is no reason to keep the hop.
 5. **Watch Search Console's "Not found (404)" report** for a few weeks. Any
@@ -270,7 +270,7 @@ sustains it.
   directly in search results.
 - **Post the same photos to Instagram** (`@redemption_cleanoutservices`).
   Same assets, different crop; no reason to shoot twice.
-- **Ask the week's completed jobs for a review**, via the Jobber follow-up.
+- **Ask the week's completed jobs for a review**, via a follow-up text.
 - **Reply to any new review**, within a day or two.
 - **Upload the week's photos to the profile's photo section** as well as the
   post — the profile has both, and both are looked at.
@@ -327,11 +327,11 @@ The ones that mean something here:
 | `click_call` | The single best proxy for a lead. This is a phone-and-text business. |
 | `click_text` | Same, and for cleanouts it often outruns calls. |
 | `click_request_walkthrough` | Intent to use the form path. |
-| `jobber_form_view` | The Jobber embed actually rendered — if this is near zero while `click_request_walkthrough` is not, the embed is misconfigured. |
+| `generate_lead` | An estimate request was delivered to Dante. The main website conversion; its `source` says which channel produced it. |
 | `click_leave_review` | Whether the site is feeding the review engine. Watch this one specifically after Priority 2. |
 | `click_google_reviews` | Visitors going off to read the listing — a trust-checking behaviour. |
 
-`jobber_form_submit`, `view_service` and `download_guide` are defined but not
+`view_service` and `download_guide` are defined but not
 fired yet; don't build a report on them.
 
 **Alongside GA4, the numbers Google gives you free:**
@@ -341,11 +341,11 @@ fired yet; don't build a report on them.
   service-area business this is often a larger share of the calls than the
   website is.
 - **Search Console**: impressions and clicks by query and page.
-- **Jobber**: the actual truth. Requests received, quotes sent, jobs booked,
+- **Dante's lead inbox and calls**: the actual truth. Requests received, quotes sent, jobs booked,
   revenue. Everything above is a proxy for this.
 
 **The one number to keep.** A simple monthly line: *reviews / GBP calls /
-website `click_call` + `click_text` / Jobber requests / jobs booked.* Five
+website `click_call` + `click_text` / estimate requests (`generate_lead`) / jobs booked.* Five
 figures a month, in a spreadsheet. After three or four months it says more than
 any dashboard will.
 
@@ -418,7 +418,7 @@ whole competitive moat in this trade, and most contractors do not do it.
    categories, exact name. Verify it.
 2. Set `NEXT_PUBLIC_GOOGLE_REVIEW_URL` and `NEXT_PUBLIC_GOOGLE_BUSINESS_URL`,
    redeploy, click both buttons on `/reviews`.
-3. Work the Jobber past-customer list for reviews, a few a week.
+3. Work the past-customer list for reviews, a few a week.
 4. Search Console + Bing Webmaster, submit the sitemap.
 5. Verify the 301s live and URL-inspect the retired URLs.
 6. Claim the citations, NAP-identical, and log them in a spreadsheet.

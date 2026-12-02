@@ -33,10 +33,10 @@ export default function TermsPage() {
           walkthrough before a scope or price is confirmed.
         </p>
 
-        <h2 className="mt-10 font-display text-xl font-semibold text-heritage-black">Third-Party Request Form</h2>
+        <h2 className="mt-10 font-display text-xl font-semibold text-heritage-black">Estimate Requests</h2>
         <p>
-          Property walkthrough requests are processed through Jobber, a third-party
-          service. Submitting a request through this site does not guarantee
+          Estimate requests are delivered to us through FormSubmit, a third-party
+          form-delivery service. Submitting a request through this site does not guarantee
           scheduling or availability.
         </p>
 

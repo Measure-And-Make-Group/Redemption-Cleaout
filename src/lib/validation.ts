@@ -1,12 +1,36 @@
 import { z } from "zod";
 
 /**
- * This project intentionally has no server-stored lead forms — Jobber is
- * the system of record (see JOBBER_SETUP.md). This schema exists only to
- * validate the handful of runtime configuration values that come from
- * environment variables, so a misconfigured URL fails fast and visibly
- * instead of silently rendering a broken embed.
+ * The estimate form is validated here before it is sent. Nothing is stored on
+ * this site's server: requests are emailed to Dante (see LEADS_SETUP.md).
  */
+const phoneDigits = (value: string) => value.replace(/\D/g, "");
+
+export const estimateRequestSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your name.").max(100),
+  phone: z
+    .string()
+    .trim()
+    .refine((v) => {
+      const d = phoneDigits(v);
+      return d.length === 10 || (d.length === 11 && d.startsWith("1"));
+    }, "Please enter a 10-digit phone number."),
+  email: z
+    .string()
+    .trim()
+    .max(200)
+    .refine((v) => v === "" || z.string().email().safeParse(v).success, "Please check your email address.")
+    .optional()
+    .default(""),
+  city: z.string().trim().min(2, "Which city is the property in?").max(80),
+  service: z.string().trim().min(1, "Choose what you need."),
+  timeline: z.string().trim().min(1, "Choose a timeline."),
+  details: z.string().trim().max(2000, "Please keep this under 2,000 characters.").optional().default(""),
+});
+
+export type EstimateRequest = z.infer<typeof estimateRequestSchema>;
+
+/** Runtime configuration URLs from environment variables fail fast and visibly. */
 export const optionalUrlSchema = z
   .string()
   .url()

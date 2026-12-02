@@ -9,8 +9,8 @@ Rochester, Michigan and surrounding Southeast Michigan communities.
 - **Framework:** Next.js (App Router), TypeScript (strict)
 - **Styling:** Tailwind CSS
 - **Hosting:** Vercel
-- **Lead capture:** Jobber (embedded request form — no server-side database
-  or custom CRM; see `JOBBER_SETUP.md`)
+- **Lead capture:** estimate form emailed to Dante via FormSubmit (free; no
+  server-side database). See `LEADS_SETUP.md`.
 - **Analytics:** GA4, consent-gated (see `ANALYTICS.md`)
 - **Testing:** Vitest (unit) + Playwright (e2e)
 
@@ -62,7 +62,7 @@ src/
                          ProjectGallery),
                          ui/ (primitives: Breadcrumbs, CallToAction,
                          FAQAccordion, ProcessTimeline, SectionHeader,
-                         EmptyState), plus JobberRequestForm,
+                         EmptyState), plus EstimateRequestForm, AttributionCapture,
                          BeforeAfterComparison, Analytics, ConsentBanner,
                          StructuredData at the top level. Error handling is
                          the App Router's own error.tsx / global-error.tsx,
@@ -108,7 +108,7 @@ scattered through JSX:
 
 - `npm run test` — Vitest + Testing Library, covering content integrity
   (e.g. the address safety rule, placeholder policy), the analytics
-  helper, the Jobber fallback, and the FAQ accordion's accessibility
+  helper, the estimate form, and the FAQ accordion's accessibility
   behavior.
 - `npm run e2e` — Playwright, covering navigation, the mobile menu and
   action bar, the request-walkthrough flow, service/service-area routing
@@ -130,7 +130,7 @@ Start with **`HANDOFF.md`** — current state, decisions that are load-bearing
 
 - `HANDOFF.md` — project state, decisions, blockers, next steps
 
-- `JOBBER_SETUP.md` — configuring the Jobber embed and recommended form fields
+- `LEADS_SETUP.md` — estimate form delivery, one-time activation, Ads conversion
 - `ANALYTICS.md` — GA4 setup and the full typed event catalog
 - `CONTENT_APPROVALS.md` — every fact/claim/asset still pending leadership sign-off
 - `SEO_MAP.md` — keyword-to-page mapping and structured data by page

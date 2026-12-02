@@ -1,4 +1,5 @@
-import { business, siteUrl } from "@/content/business";
+import { business, googleBusinessUrl, siteUrl } from "@/content/business";
+import { services } from "@/content/services";
 import { serviceAreas } from "@/content/serviceAreas";
 import { absoluteUrl } from "@/lib/seo";
 import type { ServiceDefinition, ServiceFAQ } from "@/types/content";
@@ -28,14 +29,48 @@ export function organizationJsonLd() {
   const base: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": `${siteUrl}/#business`,
     name: business.name,
     url: siteUrl,
+    image: `${siteUrl}/icon.png`,
     telephone: business.phoneDisplay,
     email: business.email,
     slogan: business.legalTagline,
     description: `Full property cleanouts and demolition throughout Metro Detroit — ${business.serviceRegionSummary}.`,
     areaServed: areaServedNodes(),
-    sameAs: [business.instagramUrl],
+    founder: { "@type": "Person", name: business.founderName },
+    knowsAbout: [
+      "Estate cleanouts",
+      "Whole-house cleanouts",
+      "Foreclosure and rental property cleanouts",
+      "Junk removal",
+      "Interior tear-outs",
+      "Garage, shed, deck and pole barn demolition",
+      "Preparing properties for listing or closing",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Cleanout and demolition services",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.name, url: absoluteUrl(`/services/${s.slug}`) },
+      })),
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: business.phoneDisplay,
+      contactType: "customer service",
+      areaServed: "US-MI",
+      availableLanguage: "English",
+    },
+    potentialAction: {
+      "@type": "ReserveAction",
+      name: "Request a free estimate",
+      target: absoluteUrl("/request-walkthrough"),
+    },
+    // Google Business Profile is the strongest entity link for local search
+    // and AI answers; it's added automatically once the URL is configured.
+    sameAs: [business.instagramUrl, ...(googleBusinessUrl ? [googleBusinessUrl] : [])],
   };
 
   if (business.address.publicAddressEnabled) {
@@ -87,6 +122,7 @@ export function serviceJsonLd(service: ServiceDefinition) {
     description: service.metaDescription,
     provider: {
       "@type": "LocalBusiness",
+      "@id": `${siteUrl}/#business`,
       name: business.name,
       telephone: business.phoneDisplay,
     },
@@ -108,6 +144,7 @@ export function cityServiceJsonLd(cityName: string, path: string) {
     name: `Property Cleanouts and Demolition in ${cityName}, MI`,
     provider: {
       "@type": "LocalBusiness",
+      "@id": `${siteUrl}/#business`,
       name: business.name,
       telephone: business.phoneDisplay,
       url: siteUrl,

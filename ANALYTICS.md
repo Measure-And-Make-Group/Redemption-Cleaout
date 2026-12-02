@@ -22,10 +22,12 @@
   adopted later, swap `business.phoneDisplay`/`phoneHref` in
   `src/content/business.ts` for the tracking number so every `tel:`/`sms:`
   link across the site updates from one place.
-- **UTM persistence** — not implemented in this phase. Recommended
-  approach if added: capture `utm_*` params into `sessionStorage` on first
-  load and append them to the Jobber request-form URL as query params (most
-  Jobber embeds pass query params through).
+- **UTM / click-ID persistence** — implemented. `src/lib/attribution.ts`
+  captures `utm_*`, `gclid`/`gbraid`/`wbraid`, the external referrer and the
+  landing page once per session (sessionStorage), and the estimate form
+  includes a "How they found us" line in every lead email.
+- **Lead conversion** — `generate_lead` fires after a confirmed form send. Use
+  it as the Google Ads conversion trigger in GTM. See `LEADS_SETUP.md`.
 
 ## Event catalog
 
@@ -35,11 +37,12 @@ in the codebase.
 
 | Event | Fires when | File |
 |---|---|---|
-| `click_call` | A call link/button is clicked | Header, MobileActionBar, CallToAction, JobberRequestForm fallback |
+| `click_call` | A call link/button is clicked | Header, MobileActionBar, CallToAction, EstimateRequestForm |
 | `click_text` | A text link/button is clicked | MobileActionBar, CallToAction |
 | `click_request_walkthrough` | A "Get a Free Estimate" CTA is clicked | Header, MobileActionBar, CallToAction |
-| `jobber_form_view` | The Jobber embed renders (config present) | JobberRequestForm |
-| `jobber_form_submit` | Not currently fired — see JOBBER_SETUP.md §4 | JobberRequestForm (reserved) |
+| `estimate_form_start` | First focus inside the estimate form | EstimateRequestForm |
+| `generate_lead` | Estimate request confirmed delivered (params: `service`, `source`) | EstimateRequestForm |
+| `estimate_form_error` | Delivery failed; visitor shown call/text | EstimateRequestForm |
 | `view_service` | Reserved for a service page view — not yet fired automatically to avoid double-counting with GA4's own pageview | — |
 | `click_leave_review` | The "Leave a Google Review" button is clicked | ReviewSection (fires once `NEXT_PUBLIC_GOOGLE_REVIEW_URL` is set) |
 | `click_google_reviews` | The "See the Google listing" link is clicked | ReviewSection (fires once `NEXT_PUBLIC_GOOGLE_BUSINESS_URL` is set) |

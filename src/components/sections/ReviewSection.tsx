@@ -58,6 +58,35 @@ export function ReviewSection() {
                 ))}
               </div>
             )}
+            {(googleBusinessUrl || googleReviewUrl) && (
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:col-span-12">
+                {googleBusinessUrl && (
+                  <a
+                    href={googleBusinessUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary"
+                    onClick={() => trackEvent({ name: "click_google_reviews" })}
+                  >
+                    Read all reviews on Google
+                  </a>
+                )}
+                {googleReviewUrl && (
+                  <a
+                    href={googleReviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-editorial"
+                    onClick={() => trackEvent({ name: "click_leave_review" })}
+                  >
+                    Worked with us? Leave a review
+                    <span aria-hidden="true" className="btn-arrow">
+                      &rarr;
+                    </span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         ) : (
           <Reveal className="mt-12">

@@ -17,3 +17,16 @@ describe("trackEvent", () => {
     expect(gtag).toHaveBeenCalledWith("event", "view_service", { service: "estate-cleanouts" });
   });
 });
+
+describe("trackEvent with Google Tag Manager only", () => {
+  it("pushes to the dataLayer when gtag is absent (GTM loaded after consent)", () => {
+    delete window.gtag;
+    window.dataLayer = [];
+    trackEvent({ name: "generate_lead", params: { service: "Demolition", source: "Google Ads" } });
+    expect(window.dataLayer).toContainEqual({
+      event: "generate_lead",
+      service: "Demolition",
+      source: "Google Ads",
+    });
+  });
+});
