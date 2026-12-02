@@ -119,7 +119,14 @@ export function EstimateRequestForm() {
       setStatus("error");
       trackEvent({ name: "estimate_form_error" });
     } finally {
-      requestAnimationFrame(() => statusRef.current?.focus());
+      // Focus the result for screen readers, and centre it so the sticky
+      // header never covers the confirmation or error message.
+      requestAnimationFrame(() => {
+        const el = statusRef.current;
+        if (!el) return;
+        el.focus({ preventScroll: true });
+        el.scrollIntoView({ block: "center" });
+      });
     }
   }
 
