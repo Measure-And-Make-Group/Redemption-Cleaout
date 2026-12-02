@@ -7,11 +7,25 @@ test("request-walkthrough page has a working estimate form plus call and text", 
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     /get a free estimate/i,
   );
-  await expect(page.getByRole("form", { name: /request a free estimate/i })).toBeVisible();
+  // Calling comes first: the first call link in the main content sits above the form.
+  const call = page
+    .getByRole("main")
+    .getByRole("link", { name: /call \(248\) 321-9609/i })
+    .first();
+  await expect(call).toHaveAttribute("href", "tel:+12483219609");
+  const form = page.getByRole("form", { name: /request a free estimate/i });
+  await expect(form).toBeVisible();
+  const callBox = await call.boundingBox();
+  const formBox = await form.boundingBox();
+  expect(callBox!.y).toBeLessThan(formBox!.y);
   await expect(page.locator("iframe")).toHaveCount(0);
 
   await page.route("https://formsubmit.co/**", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: '{"success":"true"}' }),
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: '{"success":"true"}',
+    }),
   );
   await page.getByLabel(/^name/i).fill("Pat Lee");
   await page.getByLabel(/^phone/i).fill("2485550100");
