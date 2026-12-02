@@ -35,7 +35,7 @@ export const faqs: FAQEntry[] = [
     category: "What We Handle",
     question: "What items can't you take?",
     answer:
-      "Accepted and excluded materials are confirmed operationally and will be listed here once finalized — see CONTENT_APPROVALS.md. In general, regulated hazardous materials fall outside standard cleanout scope.",
+      "Regulated hazardous materials fall outside a standard cleanout. Tell us what's on the property when you send photos and we'll confirm what we can take before the job is booked.",
   },
   {
     category: "Getting Started",
