@@ -9,7 +9,7 @@ export function MobileActionBar() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const sentinel = document.getElementById("jobber-form-anchor");
+    const sentinel = document.getElementById("estimate-form-anchor");
     if (!sentinel) return;
 
     const observer = new IntersectionObserver(

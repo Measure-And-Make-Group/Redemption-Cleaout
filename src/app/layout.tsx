@@ -1,3 +1,4 @@
+import { AttributionCapture } from "@/components/AttributionCapture";
 import type { Metadata } from "next";
 import { oswald, ptSansNarrow, sourceSans } from "@/lib/fonts";
 import { Header } from "@/components/layout/Header";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileActionBar />
         <Analytics />
+        <AttributionCapture />
       </body>
     </html>
   );

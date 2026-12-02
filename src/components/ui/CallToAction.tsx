@@ -147,7 +147,7 @@ export function CallToAction({
             </Reveal>
           </div>
 
-          {/* What happens next — sets expectations before the Jobber handoff */}
+          {/* What happens next — sets expectations before the estimate request */}
           <Reveal delay={200} className="lg:col-span-5 lg:pt-16">
             <p className="eyebrow-plain">What happens next</p>
             <ol className="mt-6 border-t border-clean-white/15">

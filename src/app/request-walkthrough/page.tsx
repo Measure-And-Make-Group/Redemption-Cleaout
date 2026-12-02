@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { JobberRequestForm } from "@/components/JobberRequestForm";
+import { EstimateRequestForm } from "@/components/EstimateRequestForm";
 import { StructuredData } from "@/components/StructuredData";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import {
-  formatEmailHref,
-  jobberEmbedUrl,
-  jobberRequestFormUrl,
-} from "@/content/business";
+import { formatEmailHref } from "@/content/business";
 
 export const metadata: Metadata = pageMetadata({
   title: "Get a Free Estimate",
@@ -23,8 +19,6 @@ const breadcrumbs = [
 ];
 
 export default function RequestWalkthroughPage() {
-  const hasOnlineForm = Boolean(jobberEmbedUrl || jobberRequestFormUrl);
-
   return (
     <>
       <StructuredData
@@ -43,9 +37,9 @@ export default function RequestWalkthroughPage() {
         <div className="container-page grid gap-9 lg:grid-cols-[7fr_5fr] lg:gap-14">
           <div>
             <h2 className="mb-5 text-section font-bold text-heritage-black">
-              {hasOnlineForm ? "Send your request" : "Start with photos or a call"}
+              Send your request
             </h2>
-            <JobberRequestForm />
+            <EstimateRequestForm />
             <p className="mt-5 text-body-base text-steel-gray">
               Prefer email?{" "}
               <a

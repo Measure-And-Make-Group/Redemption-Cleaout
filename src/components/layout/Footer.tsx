@@ -5,6 +5,7 @@ import {
   formatEmailHref,
   formatPhoneSmsHref,
   formatPhoneTelHref,
+  googleBusinessUrl,
 } from "@/content/business";
 import { legalNav, secondaryNav } from "@/content/navigation";
 import { services } from "@/content/services";
@@ -81,6 +82,21 @@ export function Footer() {
                 </a>
               </dd>
             </div>
+            {googleBusinessUrl && (
+              <div>
+                <dt className="eyebrow-plain">Google</dt>
+                <dd className="mt-1">
+                  <a
+                    href={googleBusinessUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-clean-white/80 transition-colors duration-micro hover:text-redemption-red"
+                  >
+                    Reviews on Google
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
 

@@ -40,8 +40,16 @@ export const business: BusinessInfo = {
 
 export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
-export const jobberRequestFormUrl = process.env.NEXT_PUBLIC_JOBBER_REQUEST_FORM_URL ?? "";
-export const jobberEmbedUrl = process.env.NEXT_PUBLIC_JOBBER_EMBED_URL ?? "";
+/**
+ * Where estimate requests are delivered. Default: FormSubmit (free, no
+ * account) emailing Dante. The first submission sends Dante a one-time
+ * activation email; after he clicks it, FormSubmit offers a random alias that
+ * can replace his address here via NEXT_PUBLIC_LEAD_FORM_ENDPOINT so the
+ * address isn't in the page source. See LEADS_SETUP.md.
+ */
+export const leadFormEndpoint =
+  process.env.NEXT_PUBLIC_LEAD_FORM_ENDPOINT?.trim() ||
+  "https://formsubmit.co/ajax/Dante@redemptioncleanoutservices.com";
 export const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
 // Public container ID (not a secret). Defaults to the live container so the
 // site works without extra Vercel configuration; override per environment.

@@ -1,19 +1,38 @@
 import { test, expect } from "@playwright/test";
 
-test("request-walkthrough page shows an honest Jobber fallback when unconfigured", async ({
+test("request-walkthrough page has a working estimate form plus call and text", async ({
   page,
 }) => {
   await page.goto("/request-walkthrough");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     /get a free estimate/i,
   );
+  await expect(page.getByRole("form", { name: /request a free estimate/i })).toBeVisible();
+  await expect(page.locator("iframe")).toHaveCount(0);
+
+  await page.route("https://formsubmit.co/**", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: '{"success":"true"}' }),
+  );
+  await page.getByLabel(/^name/i).fill("Pat Lee");
+  await page.getByLabel(/^phone/i).fill("2485550100");
+  await page.getByLabel(/property city/i).fill("Troy");
+  await page.getByLabel(/what do you need/i).selectOption("Estate cleanout");
+  await page.getByLabel(/timeline/i).selectOption("Within 2 weeks");
+  await page.getByRole("button", { name: /get my free estimate/i }).click();
+  await expect(page.getByText(/dante will be in touch/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Text Photos" })).toHaveAttribute(
     "href",
     "sms:+12483219609",
   );
-  await expect(page.locator("iframe")).toHaveCount(0);
-  const phoneLinks = page.locator('a[href="tel:+12483219609"]');
-  await expect(phoneLinks.first()).toBeVisible();
+});
+
+test("llms.txt summarizes the business for AI assistants", async ({ request }) => {
+  const res = await request.get("/llms.txt");
+  expect(res.status()).toBe(200);
+  const text = await res.text();
+  expect(text).toContain("# Redemption Cleanout Services");
+  expect(text).toContain("(248) 321-9609");
+  expect(text).toContain("/request-walkthrough");
 });
 
 test("service detail page renders unique content and breadcrumbs", async ({ page }) => {

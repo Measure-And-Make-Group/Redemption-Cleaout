@@ -25,11 +25,13 @@ export default function PrivacyPage() {
 
         <h2 className="mt-10 font-display text-xl font-semibold text-heritage-black">Information We Collect</h2>
         <p>
-          This website does not operate its own lead-storage database. Property
-          walkthrough and contact requests submitted through our request form are
-          collected directly by Jobber, our scheduling and customer-management
-          platform, under Jobber&apos;s own privacy practices. We do not store form
-          submissions, uploaded photos, or lead data on our website server.
+          This website does not operate its own lead-storage database. When you
+          submit our estimate request form, the details you enter (name, phone,
+          optional email, property city, the service you need, your timeline, and
+          any notes) are sent by email to Redemption so we can reply about your
+          project, along with how you found the site (for example, a Google search
+          or an ad campaign). We do not store form submissions on our website
+          server, and we only use this information to respond to your request.
         </p>
 
         <h2 className="mt-10 font-display text-xl font-semibold text-heritage-black">Analytics</h2>
@@ -42,9 +44,9 @@ export default function PrivacyPage() {
 
         <h2 className="mt-10 font-display text-xl font-semibold text-heritage-black">Third-Party Services</h2>
         <p>
-          Requests submitted through this site are processed by Jobber
-          (getjobber.com), a third-party service provider. Jobber&apos;s handling of
-          your information is governed by Jobber&apos;s own privacy policy.
+          Estimate requests are delivered to us by email through FormSubmit
+          (formsubmit.co), a third-party form-delivery service, under its own
+          privacy policy. We do not sell your information.
         </p>
 
         <h2 className="mt-10 font-display text-xl font-semibold text-heritage-black">Contact</h2>

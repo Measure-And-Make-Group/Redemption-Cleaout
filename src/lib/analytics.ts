@@ -10,8 +10,9 @@ export type AnalyticsEvent =
   | { name: "click_call"; params?: { location: string } }
   | { name: "click_text"; params?: { location: string } }
   | { name: "click_request_walkthrough"; params?: { location: string } }
-  | { name: "jobber_form_view" }
-  | { name: "jobber_form_submit" }
+  | { name: "estimate_form_start" }
+  | { name: "generate_lead"; params: { service: string; source: string } }
+  | { name: "estimate_form_error" }
   | { name: "view_service"; params: { service: string } }
   | { name: "click_google_reviews" }
   | { name: "click_leave_review" }
@@ -20,13 +21,24 @@ export type AnalyticsEvent =
 declare global {
   interface Window {
     gtag?: (command: "event", eventName: string, params?: Record<string, unknown>) => void;
+    dataLayer?: Record<string, unknown>[];
   }
 }
 
+/**
+ * Sends to GA4 (gtag) and to Google Tag Manager's dataLayer. Both only exist
+ * after the visitor accepts the consent banner, so nothing is sent before
+ * consent. `generate_lead` is the event to use as the Google Ads conversion
+ * trigger in GTM (see ANALYTICS.md).
+ */
 export function trackEvent(event: AnalyticsEvent): void {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") {
-    return;
+  if (typeof window === "undefined") return;
+  const params = ("params" in event ? event.params : undefined) as
+    | Record<string, unknown>
+    | undefined;
+  if (typeof window.gtag === "function") {
+    window.gtag("event", event.name, params);
+  } else if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({ event: event.name, ...params });
   }
-  const params = "params" in event ? event.params : undefined;
-  window.gtag("event", event.name, params as Record<string, unknown> | undefined);
 }
