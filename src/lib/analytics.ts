@@ -1,5 +1,7 @@
 "use client";
 
+import { googleAdsConversionLabels, googleAdsId } from "@/content/business";
+
 /**
  * Typed analytics event helper. Every call here must be free of PII —
  * never pass form field values, names, phone numbers, emails, addresses,
@@ -20,25 +22,49 @@ export type AnalyticsEvent =
 
 declare global {
   interface Window {
-    gtag?: (command: "event", eventName: string, params?: Record<string, unknown>) => void;
-    dataLayer?: Record<string, unknown>[];
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
+export const CONSENT_KEY = "redemption-consent";
+
+export function hasAnalyticsConsent(): boolean {
+  try {
+    return window.localStorage.getItem(CONSENT_KEY) === "granted";
+  } catch {
+    return false;
   }
 }
 
 /**
- * Sends to GA4 (gtag) and to Google Tag Manager's dataLayer. Both only exist
- * after the visitor accepts the consent banner, so nothing is sent before
- * consent. `generate_lead` is the event to use as the Google Ads conversion
- * trigger in GTM (see ANALYTICS.md).
+ * Sends an event to every configured destination:
+ *
+ * - gtag (`window.gtag`): the Google Ads tag is always loaded, in Consent Mode
+ *   (see Analytics.tsx), so this exists for every visitor. GA4 only receives
+ *   it once the visitor has accepted, because GA4 is only configured then.
+ * - Google Ads conversions: lead form, call and text clicks also fire the
+ *   matching conversion. Before consent this is a cookieless ping.
+ * - Google Tag Manager's dataLayer: only after consent, matching GTM itself,
+ *   which only loads after consent.
  */
 export function trackEvent(event: AnalyticsEvent): void {
   if (typeof window === "undefined") return;
   const params = ("params" in event ? event.params : undefined) as
     | Record<string, unknown>
     | undefined;
+
   if (typeof window.gtag === "function") {
     window.gtag("event", event.name, params);
-  } else if (Array.isArray(window.dataLayer)) {
+
+    const label =
+      googleAdsConversionLabels[event.name as keyof typeof googleAdsConversionLabels];
+    if (googleAdsId && label) {
+      window.gtag("event", "conversion", { send_to: `${googleAdsId}/${label}` });
+    }
+  }
+
+  if (Array.isArray(window.dataLayer) && hasAnalyticsConsent()) {
     window.dataLayer.push({ event: event.name, ...params });
   }
 }

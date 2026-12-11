@@ -39,7 +39,8 @@ export function ConsentBanner() {
       className="consent-banner fixed inset-x-3 bottom-[88px] z-50 max-w-sm rounded border border-warm-concrete bg-clean-white p-4 shadow-[0_2px_12px_rgba(0,0,0,0.14)] sm:bottom-4 sm:left-4 sm:right-auto"
     >
       <p className="text-sm text-heritage-black">
-        We use analytics to understand how visitors use this site. We don&apos;t collect
+        We use analytics and Google Ads measurement to understand how visitors use this
+        site. Until you accept, no cookies are set. We don&apos;t collect
         form contents, names, phone numbers, or emails in analytics.
       </p>
       <div className="mt-3 flex gap-2">

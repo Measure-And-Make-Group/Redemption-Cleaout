@@ -54,6 +54,27 @@ export const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
 // Public container ID (not a secret). Defaults to the live container so the
 // site works without extra Vercel configuration; override per environment.
 export const gtmContainerId = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-N5TDNDFQ";
+/**
+ * Google Ads account tag (public, not a secret). Loads in Consent Mode: before
+ * a visitor accepts, Google receives only cookieless conversion pings — no
+ * cookies, no ad identifiers. Set NEXT_PUBLIC_GOOGLE_ADS_ID to "" to disable.
+ * See ANALYTICS.md.
+ */
+export const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-18532058947";
+
+/**
+ * Google Ads conversion labels, from each conversion action's "Tag setup"
+ * screen in Google Ads (Goals → Conversions). Keyed by the site's own
+ * analytics event name, so firing the event is what records the conversion.
+ */
+export const googleAdsConversionLabels = {
+  generate_lead: "-NKtCL_rl8gdEMOO44RF",
+  click_call: "O-_LCLrsl8gdEMOO44RF",
+  click_text: "P4D3CL3sl8gdEMOO44RF",
+} as const;
+
+/** "Website - Calls from site" (Google forwarding number, 60s+ calls). */
+export const googleAdsWebsiteCallLabel = "2m-XCMDsl8gdEMOO44RF";
 export const googleReviewUrl = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ?? "";
 export const googleBusinessUrl = process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_URL ?? "";
 

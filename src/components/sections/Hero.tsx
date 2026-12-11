@@ -15,6 +15,10 @@ export function Hero() {
             From a garage full of junk to an entire estate, we clear what you need removed
             and haul it away. Send photos for a free estimate.
           </p>
+          <p className="mt-3 max-w-measure text-body-base text-clean-white/70">
+            A private, insured cleanout company. We aren&apos;t your city&apos;s trash
+            or bulk pickup service.
+          </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/request-walkthrough" className="btn-primary">
               Get a Free Estimate
