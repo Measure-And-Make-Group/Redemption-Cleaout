@@ -24,6 +24,8 @@ describe("EstimateRequestForm", () => {
     delete window.gtag;
     window.dataLayer = [];
     window.sessionStorage.clear();
+    // GTM's dataLayer only receives events after the visitor accepts.
+    window.localStorage.setItem("redemption-consent", "granted");
   });
   afterEach(() => vi.restoreAllMocks());
 

@@ -15,9 +15,23 @@
 - **Search Console** — not wired into the codebase; verify the domain and
   submit `https://redemptioncleanoutservices.com/sitemap.xml` manually
   after launch (see `DEPLOYMENT.md`).
-- **Google Ads conversion tracking** — not yet configured. Once a
-  conversion action exists in Google Ads, add its tag the same way GA4 is
-  added in `Analytics.tsx`, still gated by consent.
+- **Google Ads conversion tracking** — the Google Ads tag (`AW-18532058947`,
+  `googleAdsId` in `src/content/business.ts`) loads for every visitor in
+  **Consent Mode (advanced)**. Until the visitor clicks "Accept", all four
+  consent signals (`ad_storage`, `ad_user_data`, `ad_personalization`,
+  `analytics_storage`) are `denied`: no cookies, no ad identifiers, only
+  cookieless conversion pings that Google uses for modeled conversions.
+  Accepting sends `gtag('consent','update', …granted)`. Before this, the tag
+  was missing entirely and Google Ads reported every website conversion as
+  "never received data."
+  - Conversions fire from `trackEvent()` for `generate_lead`, `click_call`
+    and `click_text` (labels in `googleAdsConversionLabels`).
+  - "Website - Calls from site" uses a Google forwarding number
+    (`googleAdsWebsiteCallLabel`, `phone_conversion_number`): visitors who
+    arrived from an ad may see a Google number that forwards to Dante, so
+    60s+ calls are counted.
+  - Don't also add Google Ads conversion tags inside GTM for these events, or
+    conversions will be counted twice.
 - **Call tracking** — not implemented. If a call-tracking number/service is
   adopted later, swap `business.phoneDisplay`/`phoneHref` in
   `src/content/business.ts` for the tracking number so every `tel:`/`sms:`
