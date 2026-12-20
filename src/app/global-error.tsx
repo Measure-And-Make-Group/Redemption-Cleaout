@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { business } from "@/content/business";
+import { installPhoneLinkTracking } from "@/lib/analytics";
 
 /**
  * Last-resort boundary for a failure in the root layout itself. Next replaces
@@ -13,6 +15,11 @@ import { business } from "@/content/business";
  * is the only place in the codebase where that duplication is acceptable.
  */
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  // The root layout (and with it <Analytics />) is gone here, so this page
+  // installs the call/text listener itself. If the Google tag already loaded
+  // before the failure, the Call click still records a conversion.
+  useEffect(() => installPhoneLinkTracking(), []);
+
   return (
     <html lang="en">
       <body
@@ -49,6 +56,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
           <p style={{ margin: "1.75rem 0 0" }}>
             <a
               href={`tel:${business.phoneHref}`}
+              data-track-location="global_error"
               style={{
                 display: "inline-block",
                 padding: "0.875rem 1.5rem",

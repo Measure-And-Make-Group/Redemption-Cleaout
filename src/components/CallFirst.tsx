@@ -1,10 +1,9 @@
 "use client";
 
 import { business, formatPhoneSmsHref, formatPhoneTelHref } from "@/content/business";
-import { trackEvent } from "@/lib/analytics";
 
 type CallFirstProps = {
-  /** Analytics location label, e.g. "estimate_hero". */
+  /** Analytics location label, e.g. "estimate_hero" (read by the site-wide call/text listener). */
   location: string;
   /** "dark" for use on the black hero, "light" on page backgrounds. */
   tone?: "dark" | "light";
@@ -17,18 +16,19 @@ type CallFirstProps = {
  */
 export function CallFirst({ location, tone = "light" }: CallFirstProps) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+    <div
+      className="flex flex-col gap-3 sm:flex-row sm:items-center"
+      data-track-location={location}
+    >
       <a
         href={formatPhoneTelHref()}
         className="btn-primary text-base sm:text-lg"
-        onClick={() => trackEvent({ name: "click_call", params: { location } })}
       >
         Call {business.phoneDisplay}
       </a>
       <a
         href={formatPhoneSmsHref()}
         className={tone === "dark" ? "btn-on-dark" : "btn-secondary"}
-        onClick={() => trackEvent({ name: "click_text", params: { location } })}
       >
         Text Photos
       </a>

@@ -31,7 +31,10 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         That&apos;s on us, not on you. Try again below — or call or text and we&apos;ll take
         the property details directly. Most questions get answered in one conversation.
       </p>
-      <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <div
+        className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+        data-track-location="error_page"
+      >
         <button type="button" onClick={reset} className="btn-primary">
           Try again
           <span aria-hidden="true" className="btn-arrow">

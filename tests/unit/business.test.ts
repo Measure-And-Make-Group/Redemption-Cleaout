@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { business } from "@/content/business";
+import { business, googleAdsConversionLabels, resolveGoogleAdsId } from "@/content/business";
 
 describe("business config address safety rule", () => {
   it("keeps publicAddressEnabled false by default", () => {
@@ -29,5 +29,25 @@ describe("published business email", () => {
 
   it("is a single address, not a list or a display name", () => {
     expect(business.email).not.toMatch(/[,;<>\s]/);
+  });
+});
+
+describe("Google Ads tag ID", () => {
+  it("falls back to the live tag when the env var is unset, empty or whitespace", () => {
+    expect(resolveGoogleAdsId(undefined)).toBe("AW-18532058947");
+    expect(resolveGoogleAdsId("")).toBe("AW-18532058947");
+    expect(resolveGoogleAdsId("   ")).toBe("AW-18532058947");
+  });
+
+  it("uses a configured tag, trimmed", () => {
+    expect(resolveGoogleAdsId(" AW-123 ")).toBe("AW-123");
+  });
+
+  it("keeps the conversion labels unchanged", () => {
+    expect(googleAdsConversionLabels).toEqual({
+      generate_lead: "-NKtCL_rl8gdEMOO44RF",
+      click_call: "O-_LCLrsl8gdEMOO44RF",
+      click_text: "P4D3CL3sl8gdEMOO44RF",
+    });
   });
 });
