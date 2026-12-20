@@ -62,7 +62,7 @@ export function CallToAction({
               <a
                 href={formatPhoneTelHref()}
                 className="btn-secondary"
-                onClick={() => trackEvent({ name: "click_call", params: { location } })}
+                data-track-location={location}
               >
                 Call {business.phoneDisplay}
               </a>
@@ -130,14 +130,14 @@ export function CallToAction({
                     <a
                       href={formatPhoneTelHref()}
                       className="btn-on-dark"
-                      onClick={() => trackEvent({ name: "click_call", params: { location } })}
+                      data-track-location={location}
                     >
                       Call {business.phoneDisplay}
                     </a>
                     <a
                       href={formatPhoneSmsHref()}
                       className="btn-on-dark"
-                      onClick={() => trackEvent({ name: "click_text", params: { location } })}
+                      data-track-location={location}
                     >
                       Text Dante
                     </a>

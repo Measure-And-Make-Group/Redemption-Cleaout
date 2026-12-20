@@ -7,7 +7,7 @@ import {
   formatPhoneTelHref,
   leadFormEndpoint,
 } from "@/content/business";
-import { trackEvent } from "@/lib/analytics";
+import { setEnhancedConversionData, trackEvent } from "@/lib/analytics";
 import { describeSource, readAttribution } from "@/lib/attribution";
 import { estimateRequestSchema, type EstimateRequest } from "@/lib/validation";
 
@@ -113,6 +113,10 @@ export function EstimateRequestForm() {
         throw new Error("not delivered");
 
       setStatus("sent");
+      // Only after FormSubmit confirmed delivery: Enhanced Conversions data
+      // first, so the Lead Form Submit conversion fired by generate_lead
+      // carries it (gtag hashes the email/phone before sending).
+      setEnhancedConversionData({ email: lead.email, phone: lead.phone });
       trackEvent({ name: "generate_lead", params: { service: lead.service, source } });
       form.reset();
     } catch {
@@ -147,14 +151,11 @@ export function EstimateRequestForm() {
             To speed up your estimate, text a few photos of the rooms, items, or structure
             to {business.phoneDisplay}.
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={formatPhoneSmsHref()}
-              className="btn-primary"
-              onClick={() =>
-                trackEvent({ name: "click_text", params: { location: "form_success" } })
-              }
-            >
+          <div
+            className="mt-7 flex flex-col gap-3 sm:flex-row"
+            data-track-location="form_success"
+          >
+            <a href={formatPhoneSmsHref()} className="btn-primary">
               Text Photos
             </a>
             <a href={formatPhoneTelHref()} className="btn-secondary">
@@ -334,6 +335,7 @@ export function EstimateRequestForm() {
                 ref={statusRef}
                 tabIndex={-1}
                 role="alert"
+                data-track-location="form_error"
                 className="mb-5 border-l-2 border-redemption-red bg-clean-white p-4 text-body-base text-heritage-black focus:outline-none"
               >
                 Your request didn&apos;t go through. Please try again, or call or text{" "}
@@ -349,18 +351,12 @@ export function EstimateRequestForm() {
                 &rarr;
               </span>
             </button>
-            <p className="mt-4 text-sm text-steel-gray">
+            <p className="mt-4 text-sm text-steel-gray" data-track-location="estimate_form">
               Free, no obligation. We only use this to reply about your project. Rather
               talk now?{" "}
               <a
                 href={formatPhoneTelHref()}
                 className="font-semibold text-heritage-black underline underline-offset-4"
-                onClick={() =>
-                  trackEvent({
-                    name: "click_call",
-                    params: { location: "estimate_form" },
-                  })
-                }
               >
                 Call
               </a>{" "}
@@ -368,12 +364,6 @@ export function EstimateRequestForm() {
               <a
                 href={formatPhoneSmsHref()}
                 className="font-semibold text-heritage-black underline underline-offset-4"
-                onClick={() =>
-                  trackEvent({
-                    name: "click_text",
-                    params: { location: "estimate_form" },
-                  })
-                }
               >
                 text photos
               </a>{" "}

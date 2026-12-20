@@ -29,12 +29,12 @@ export function MobileActionBar() {
         hidden ? "translate-y-full" : "translate-y-0"
       }`}
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      data-track-location="mobile_action_bar"
     >
       <div className="grid grid-cols-3 divide-x divide-warm-concrete">
         <a
           href={formatPhoneTelHref()}
           className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-xs font-semibold text-heritage-black"
-          onClick={() => trackEvent({ name: "click_call", params: { location: "mobile_action_bar" } })}
         >
           <span aria-hidden="true">📞</span>
           Call
@@ -42,7 +42,6 @@ export function MobileActionBar() {
         <a
           href={formatPhoneSmsHref()}
           className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-xs font-semibold text-heritage-black"
-          onClick={() => trackEvent({ name: "click_text", params: { location: "mobile_action_bar" } })}
         >
           <span aria-hidden="true">💬</span>
           Text

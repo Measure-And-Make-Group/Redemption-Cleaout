@@ -2,7 +2,11 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { CONSENT_KEY, hasAnalyticsConsent } from "@/lib/analytics";
+import {
+  googleAdsInitScript,
+  hasAnalyticsConsent,
+  installPhoneLinkTracking,
+} from "@/lib/analytics";
 import {
   business,
   gaMeasurementId,
@@ -35,31 +39,38 @@ export function Analytics() {
     }
 
     window.addEventListener("redemption-consent-change", handleConsentChange);
-    return () => window.removeEventListener("redemption-consent-change", handleConsentChange);
+    // Click to Call / Click to Text for every tel: and sms: link on the site.
+    const removePhoneLinkTracking = installPhoneLinkTracking();
+    return () => {
+      window.removeEventListener("redemption-consent-change", handleConsentChange);
+      removePhoneLinkTracking();
+    };
   }, []);
 
   return (
     <>
       {googleAdsId && (
-        // Google Ads tag in Consent Mode (advanced). It loads for every
-        // visitor, but until they click "Accept" every consent signal is
-        // "denied": no cookies are set and no ad identifiers are sent, only
-        // cookieless conversion pings Google uses for modeled conversions.
-        // Without this, leads from visitors who never answered the banner
-        // were invisible to Google Ads.
+        // Google Ads tag in Consent Mode v2 (advanced). It loads for every
+        // visitor. Defaults:
+        // - A saved answer ("Accept" or "Decline") always wins, everywhere.
+        // - No answer yet: "denied" in the EEA/UK/Switzerland (opt-in law),
+        //   "granted" everywhere else (the Metro Detroit audience), until the
+        //   visitor clicks Decline.
+        // url_passthrough keeps the gclid on internal links when ad cookies
+        // are denied, so a later lead can still be credited to the ad click.
+        // allow_enhanced_conversions lets the lead conversion carry the
+        // (hashed) email/phone set by setEnhancedConversionData().
         <>
           <Script
             id="gads-init"
             strategy="afterInteractive"
-          >{`window.dataLayer = window.dataLayer || [];
-window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
-var granted = false;
-try { granted = window.localStorage.getItem('${CONSENT_KEY}') === 'granted'; } catch (e) {}
-var v = granted ? 'granted' : 'denied';
-window.gtag('consent', 'default', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v, wait_for_update: 500 });
-window.gtag('js', new Date());
-window.gtag('config', '${googleAdsId}');
-window.gtag('config', '${googleAdsId}/${googleAdsWebsiteCallLabel}', { phone_conversion_number: '${business.phoneDisplay}' });`}</Script>
+          >
+            {googleAdsInitScript({
+              googleAdsId,
+              websiteCallLabel: googleAdsWebsiteCallLabel,
+              phoneConversionNumber: business.phoneDisplay,
+            })}
+          </Script>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}
             strategy="afterInteractive"

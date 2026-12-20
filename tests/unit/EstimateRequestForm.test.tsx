@@ -73,6 +73,55 @@ describe("EstimateRequestForm", () => {
     expect(screen.queryByText(/dante will be in touch/i)).not.toBeInTheDocument();
   });
 
+  it("sends Enhanced Conversions data with the lead conversion only after confirmed delivery", async () => {
+    vi.spyOn(global, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ success: "true" }), { status: 200 }),
+    );
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    render(<EstimateRequestForm />);
+    fill();
+    fireEvent.change(screen.getByLabelText(/^email/i), {
+      target: { value: "Pat@Example.com" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /get my free estimate/i }));
+    await screen.findByText(/dante will be in touch/i);
+
+    const calls = gtag.mock.calls;
+    const userDataAt = calls.findIndex((c) => c[0] === "set" && c[1] === "user_data");
+    const conversionAt = calls.findIndex(
+      (c) =>
+        c[0] === "event" &&
+        c[1] === "conversion" &&
+        c[2]?.send_to === "AW-18532058947/-NKtCL_rl8gdEMOO44RF",
+    );
+    expect(calls[userDataAt]?.[2]).toEqual({
+      email: "pat@example.com",
+      phone_number: "+12485550100",
+    });
+    expect(conversionAt).toBeGreaterThan(userDataAt);
+    // The success screen's Call/Text links no longer fire their own events;
+    // the site-wide listener in Analytics.tsx handles them.
+    gtag.mockClear();
+    fireEvent.click(screen.getByRole("link", { name: "Text Photos" }));
+    expect(gtag).not.toHaveBeenCalled();
+  });
+
+  it("sends no Enhanced Conversions data or lead conversion when delivery fails", async () => {
+    vi.spyOn(global, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ success: "false" }), { status: 200 }),
+    );
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    render(<EstimateRequestForm />);
+    fill();
+    fireEvent.click(screen.getByRole("button", { name: /get my free estimate/i }));
+    await screen.findByRole("alert");
+    expect(gtag).not.toHaveBeenCalledWith("set", "user_data", expect.anything());
+    expect(gtag).not.toHaveBeenCalledWith("event", "generate_lead", expect.anything());
+    expect(gtag).not.toHaveBeenCalledWith("event", "conversion", expect.anything());
+  });
+
   it("silently drops honeypot submissions", async () => {
     const fetchSpy = vi.spyOn(global, "fetch");
     const { container } = render(<EstimateRequestForm />);

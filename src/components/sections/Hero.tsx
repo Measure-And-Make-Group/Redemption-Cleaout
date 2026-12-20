@@ -23,7 +23,7 @@ export function Hero() {
             <Link href="/request-walkthrough" className="btn-primary">
               Get a Free Estimate
             </Link>
-            <a href={formatPhoneTelHref()} className="btn-on-dark">
+            <a href={formatPhoneTelHref()} className="btn-on-dark" data-track-location="home_hero">
               Call {business.phoneDisplay}
             </a>
           </div>

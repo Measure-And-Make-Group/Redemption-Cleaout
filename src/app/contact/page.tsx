@@ -51,6 +51,7 @@ export default function ContactPage() {
                   <div>
                     <a
                       href={formatPhoneTelHref()}
+                      data-track-location="contact_page"
                       className="font-display text-3xl font-semibold text-heritage-black transition-colors duration-micro hover:text-redemption-red"
                     >
                       {business.phoneDisplay}
@@ -68,6 +69,7 @@ export default function ContactPage() {
                   <div>
                     <a
                       href={formatPhoneSmsHref()}
+                      data-track-location="contact_page"
                       className="font-display text-3xl font-semibold text-heritage-black transition-colors duration-micro hover:text-redemption-red"
                     >
                       {business.phoneDisplay}

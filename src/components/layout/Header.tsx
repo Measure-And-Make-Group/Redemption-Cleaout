@@ -162,13 +162,10 @@ export function Header() {
           </nav>
 
           {/* Desktop actions */}
-          <div className="hidden shrink-0 items-center gap-5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-5 lg:flex" data-track-location="header">
             <a
               href={formatPhoneTelHref()}
               className="whitespace-nowrap font-condensed text-sm font-bold tracking-wide transition-colors duration-micro hover:text-restoration-red-dark"
-              onClick={() =>
-                trackEvent({ name: "click_call", params: { location: "header" } })
-              }
             >
               {business.phoneDisplay}
             </a>
@@ -278,7 +275,7 @@ export function Header() {
                   &rarr;
                 </span>
               </Link>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3" data-track-location="header_mobile_menu">
                 <a href={formatPhoneTelHref()} className="btn-secondary">
                   Call
                 </a>

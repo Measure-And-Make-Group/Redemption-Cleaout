@@ -54,13 +54,22 @@ export const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
 // Public container ID (not a secret). Defaults to the live container so the
 // site works without extra Vercel configuration; override per environment.
 export const gtmContainerId = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-N5TDNDFQ";
+export const DEFAULT_GOOGLE_ADS_ID = "AW-18532058947";
+
 /**
- * Google Ads account tag (public, not a secret). Loads in Consent Mode: before
- * a visitor accepts, Google receives only cookieless conversion pings — no
- * cookies, no ad identifiers. Set NEXT_PUBLIC_GOOGLE_ADS_ID to "" to disable.
- * See ANALYTICS.md.
+ * Resolves the Google Ads account tag. An unset, empty or whitespace-only
+ * value falls back to the live tag: a blank NEXT_PUBLIC_GOOGLE_ADS_ID in
+ * Vercel used to switch the tag off silently, so every conversion vanished.
  */
-export const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-18532058947";
+export function resolveGoogleAdsId(raw: string | undefined): string {
+  return raw?.trim() || DEFAULT_GOOGLE_ADS_ID;
+}
+
+/**
+ * Google Ads account tag (public, not a secret). Loads in Consent Mode v2 —
+ * see Analytics.tsx and ANALYTICS.md.
+ */
+export const googleAdsId = resolveGoogleAdsId(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID);
 
 /**
  * Google Ads conversion labels, from each conversion action's "Tag setup"

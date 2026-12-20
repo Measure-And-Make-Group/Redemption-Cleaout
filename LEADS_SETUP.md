@@ -35,13 +35,17 @@ Check the inbox's spam folder for the first few leads and mark them "not spam".
 
 ## Measuring leads (Google Ads / GA4)
 
-The form fires `generate_lead` (with `service` and `source`) after a confirmed
-send. With consent granted, it goes to `gtag` if GA4 is configured, otherwise
-to the GTM `dataLayer` (container `GTM-N5TDNDFQ`).
+The form fires `generate_lead` (with `service` and `source`) only after
+FormSubmit confirms delivery. That one call records the Google Ads **Lead Form
+Submit** conversion directly through the site's Google Ads tag, with Enhanced
+Conversions data (the lead's email/phone, hashed by gtag). With consent
+granted it also reaches GA4 (if configured) and the GTM `dataLayer`
+(container `GTM-N5TDNDFQ`).
 
-In GTM: Trigger → Custom Event → `generate_lead` → attach the Google Ads
-conversion tag (and a GA4 event tag). Make this the primary Ads conversion,
-alongside calls from ads.
+**Do not** add a Google Ads conversion tag for `generate_lead` (or for calls
+and texts) in GTM — the site already sends them, so a GTM tag would count each
+lead twice. A GA4 event tag in GTM is fine. See `ANALYTICS.md` for the full
+setup and Tag Assistant verification steps.
 
 ## Later
 

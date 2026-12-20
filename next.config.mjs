@@ -13,12 +13,18 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com",
+      // Google Ads conversion tracking (gtag.js): the tag loads helper scripts
+      // from googleadservices.com, google.com and googleads.g.doubleclick.net,
+      // then reports conversions as beacons/pixels to those hosts plus
+      // stats.g.doubleclick.net and td.doubleclick.net. Blocking any of them
+      // silently drops conversions — Google Ads then shows "No recent
+      // conversions" even though the site fires them. See ANALYTICS.md.
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: https:",
-      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://formsubmit.co",
-      "frame-src 'self' https://www.googletagmanager.com",
+      "img-src 'self' data: https: https://www.googleadservices.com https://www.google.com https://google.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://td.doubleclick.net",
+      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://www.google.com https://google.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://td.doubleclick.net https://formsubmit.co",
+      "frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://www.google.com https://googleads.g.doubleclick.net",
       "form-action 'self' https://formsubmit.co",
       "base-uri 'self'",
       "object-src 'none'",
