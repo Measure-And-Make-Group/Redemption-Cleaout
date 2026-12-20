@@ -82,7 +82,7 @@ export default async function ServiceDetailPage({
               &rarr;
             </span>
           </Link>
-          <a href={formatPhoneTelHref()} className="btn-on-dark">
+          <a href={formatPhoneTelHref()} className="btn-on-dark" data-track-location="service_hero">
             Call {business.phoneDisplay}
           </a>
         </div>
@@ -182,7 +182,7 @@ export default async function ServiceDetailPage({
                         &rarr;
                       </span>
                     </Link>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-3" data-track-location="service_sidebar">
                       <a href={formatPhoneTelHref()} className="btn-secondary !px-3">
                         Call
                       </a>
