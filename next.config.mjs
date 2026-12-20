@@ -20,12 +20,14 @@ const securityHeaders = [
       // silently drops conversions — Google Ads then shows "No recent
       // conversions" even though the site fires them. Website call metrics
       // load www.gstatic.com/wcm/loader.js, and conversion pings also go to
-      // ad.doubleclick.net/ccm/s/collect. See ANALYTICS.md.
+      // ad.doubleclick.net/ccm/s/collect and
+      // pagead2.googlesyndication.com (/ccm/collect, /pagead/conversion).
+      // See ANALYTICS.md.
       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://www.gstatic.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: https: https://www.googleadservices.com https://www.google.com https://google.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://td.doubleclick.net https://ad.doubleclick.net",
-      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://www.google.com https://google.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://td.doubleclick.net https://ad.doubleclick.net https://formsubmit.co",
+      "img-src 'self' data: https: https://www.googleadservices.com https://www.google.com https://google.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://td.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com",
+      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://www.google.com https://google.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://td.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://formsubmit.co",
       "frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://www.google.com https://googleads.g.doubleclick.net",
       "form-action 'self' https://formsubmit.co",
       "base-uri 'self'",

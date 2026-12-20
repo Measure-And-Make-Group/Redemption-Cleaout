@@ -54,8 +54,9 @@
     leads (Goals → Conversions → Settings) and choose "Google tag" as the method.
   - **CSP** (`next.config.mjs`) allows `www.googleadservices.com`,
     `www.google.com`, `google.com`, `googleads.g.doubleclick.net`,
-    `stats.g.doubleclick.net`, `td.doubleclick.net` and `ad.doubleclick.net`
-    (conversion pings to `/ccm/s/collect`) in `script-src`, `connect-src`,
+    `stats.g.doubleclick.net`, `td.doubleclick.net`, `ad.doubleclick.net`
+    (conversion pings to `/ccm/s/collect`) and `pagead2.googlesyndication.com`
+    (page-view and conversion pings to `/ccm/collect` and `/pagead/conversion`) in `script-src`, `connect-src`,
     `img-src` and `frame-src` as needed, plus `www.gstatic.com` in `script-src`
     for website call metrics (`/wcm/loader.js`). Before this, conversion
     beacons to those hosts were blocked by the browser.
