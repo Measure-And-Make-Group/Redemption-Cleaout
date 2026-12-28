@@ -342,3 +342,50 @@
     clip-path: none !important;
   }
 }
+
+/* =======================================================================
+   Digital business card (/dante)
+   A short logo load-in, scoped to .motion-ready like the rest of the motion
+   system. It never takes taps, so the buttons work from the first moment.
+   ======================================================================= */
+
+main:has(> .card-page) {
+  padding-bottom: 0;
+}
+
+.card-intro {
+  display: none;
+}
+
+.motion-ready .card-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--color-heritage-black);
+  pointer-events: none;
+  animation: card-intro-out 420ms var(--ease-editorial) 900ms both;
+}
+
+.motion-ready .card-intro img {
+  width: min(64vw, 280px);
+  height: auto;
+  animation: card-intro-logo 700ms var(--ease-editorial) both;
+}
+
+@keyframes card-intro-logo {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes card-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

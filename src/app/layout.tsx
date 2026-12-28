@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { oswald, ptSansNarrow, sourceSans } from "@/lib/fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { MotionGate } from "@/components/motion/MotionGate";
@@ -47,14 +48,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             delay. Here it arrives in the first few KB and paints with FCP.
             Appearing early in the tab order is also the conventional and more
             accessible position for a consent prompt. */}
-        <ConsentBanner />
-        <Header />
+        <SiteChrome>
+          <ConsentBanner />
+          <Header />
+        </SiteChrome>
         <main id="main-content" className="pb-[76px] sm:pb-0">
           {children}
         </main>
-        <Footer />
-        <MobileActionBar />
-        <Analytics />
+        <SiteChrome>
+          <Footer />
+          <MobileActionBar />
+          <Analytics />
+        </SiteChrome>
         <AttributionCapture />
       </body>
     </html>

@@ -76,17 +76,30 @@ const legacyRedirects = [
   ["/who-we-serve/commercial", "/services/full-property-cleanouts"],
 ];
 
+/**
+ * /review is the short link on Dante's digital card, QR codes and texts. It is
+ * temporary (307) on purpose: the printed link stays the same if the Google
+ * destination ever changes. Falls back to the listing, then our reviews page.
+ */
+const reviewDestination =
+  process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL?.trim() ||
+  process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_URL?.trim() ||
+  "/reviews";
+
 const nextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    return legacyRedirects.map(([source, destination]) => ({
-      source,
-      destination,
-      permanent: true,
-    }));
+    return [
+      { source: "/review", destination: reviewDestination, permanent: false },
+      ...legacyRedirects.map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     return [
